@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="برنامج عملي لمتابعة العادات والتعامل مع الرغبة واستعادة السيطرة.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Reclaim — استعد السيطرة</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#17253a;--text:#edf3fb;--muted:#9aabc1;--line:#26364d;--accent:#70d6b2;--accent2:#8db7ff;--warn:#f6c76b;--danger:#ff8d8d;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101b2d 65%,#0b1220);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:760px;margin:auto;padding:18px 15px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 18px}.brand{font-weight:800;letter-spacing:.3px;font-size:1.08rem}.brand span{color:var(--accent)}.tag{font-size:.75rem;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:99px}
+h1{font-size:1.7rem;line-height:1.25;margin:6px 0}.sub{color:var(--muted);margin:0 0 18px;font-size:.94rem}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;position:sticky;top:0;background:#0d1726ee;backdrop-filter:blur(10px);z-index:4}
+.nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:12px;font:inherit;font-size:.86rem}
+.nav button.active{background:#20394a;border-color:#3f8c79;color:#dffbef}
+.panel{background:linear-gradient(145deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin:0 0 13px;box-shadow:0 12px 32px #0002}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.small{font-size:.82rem;color:var(--muted)}
+.big{font-size:2.45rem;font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums}.progress{height:9px;background:#26364d;border-radius:20px;overflow:hidden;margin:13px 0 6px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;border-radius:20px;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:14px}.stat b{font-size:1.35rem;display:block}
+h2{font-size:1.12rem;margin:0 0 11px}h3{font-size:1rem;margin:0 0 7px}
+button,.btn{cursor:pointer}.primary{background:var(--accent);color:#082018;border:0;border-radius:13px;padding:12px 15px;font:inherit;font-weight:800}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit}.danger{background:#3a2029;color:#ffd8dc;border:1px solid #74404b;border-radius:12px;padding:10px 13px;font:inherit}
+.action{width:100%;font-size:1.05rem;padding:16px}.hidden{display:none!important}
+.task{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:var(--accent);margin-top:3px;flex:0 0 auto}.task label{flex:1}.task.done label{text-decoration:line-through;color:var(--muted)}
+input,select,textarea{width:100%;background:#0d1726;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text);font:inherit}textarea{min-height:85px;resize:vertical}.field{margin:10px 0}.field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:5px}
+.pill{display:inline-block;background:#1d3440;color:#b9f3dc;border-radius:99px;padding:4px 9px;font-size:.76rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.steps li:before{content:counter(s);width:27px;height:27px;display:grid;place-items:center;background:#244239;color:#bff5df;border-radius:50%;font-weight:800;flex:0 0 auto}
+.timer{font-size:2.7rem;font-weight:850;text-align:center;font-variant-numeric:tabular-nums;margin:10px}.center{text-align:center}
+.logitem{padding:11px 0;border-bottom:1px solid var(--line)}.logitem:last-child{border:0}
+.note{border-right:3px solid var(--warn);padding:9px 12px;background:#2b281e;border-radius:9px;color:#f8e8c2;font-size:.87rem}
+footer{text-align:center;color:var(--muted);font-size:.76rem;padding:16px 5px}
+@media(min-width:620px){.wrap{padding-top:26px}.big{font-size:2.8rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="brand">RE<span>CLAIM</span></div><div class="tag">نسختك الشخصية • البيانات على جهازك</div></header>
+  <h1>استعد السيطرة.</h1>
+  <p class="sub">خطة عملية لمدة 60 يومًا لبناء استجابات واعية وتقليل السلوك الذي يضايقك.</p>
+  <nav class="nav" aria-label="أقسام البرنامج">
+    <button class="active" data-tab="home">الرئيسية</button>
+    <button data-tab="daily">مهام اليوم</button>
+    <button data-tab="urge">زر الطوارئ</button>
+    <button data-tab="journal">السجل</button>
+    <button data-tab="plan">الخطة</button>
+  </nav>
+
+  <main>
+    <section id="home" class="tab">
+      <div class="panel">
+        <div class="row"><span class="muted">تقدم البرنامج</span><span class="pill" id="phase">مرحلة البداية</span></div>
+        <div class="row" style="align-items:end;margin-top:9px"><div><div class="big"><span id="day">1</span><span class="muted" style="font-size:1.1rem"> / 60</span></div><div class="small" id="daylabel">اليوم الأول</div></div><div class="center"><div class="big" id="percent">0%</div><div class="small">من المدة</div></div></div>
+        <div class="progress"><i id="bar"></i></div>
+        <div class="row small"><span id="startdate">لم يبدأ العد بعد</span><span id="left">متبقي 60 يومًا</span></div>
+        <div style="margin-top:15px" class="row"><button class="primary" id="startBtn">ابدأ / استأنف البرنامج</button><button class="secondary" id="editStart">تعديل تاريخ البداية</button></div>
+      </div>
+      <div class="grid">
+        <div class="stat"><span class="small">مهام اليوم المكتملة</span><b id="tasksStat">0 / 6</b></div>
+        <div class="stat"><span class="small">أيام سجلت فيها</span><b id="logsStat">0</b></div>
+      </div>
+      <div class="panel" style="margin-top:13px">
+        <h2>قواعدك الأساسية</h2>
+        <ul style="margin:0;padding-right:20px">
+          <li>لا تفتح محتوى إباحيًا عمدًا.</li><li>لا تستخدم الهاتف في السرير.</li><li>عند الرغبة: غيّر المكان وأجّل الاستجابة.</li><li>لا تعاقب نفسك عند التعثر؛ حلّل السبب وارجع للخطة.</li>
+        </ul>
+      </div>
+      <div class="note">الـ60 يومًا فترة تدريب ومراجعة وليست علاجًا مضمونًا أو موعدًا لاختفاء الرغبة.</div>
+    </section>
+
+    <section id="daily" class="tab hidden">
+      <div class="panel">
+        <div class="row"><h2>قائمة مهام اليوم</h2><span class="pill" id="dailyDate"></span></div>
+        <p class="small">علّم المهمة بعد تنفيذها فعلًا. تُحفظ العلامات على هذا الجهاز.</p>
+        <div id="taskList"></div>
+        <div class="progress"><i id="taskBar"></i></div><div class="small" id="taskText">0 من 6 مهام مكتملة</div>
+      </div>
+      <div class="panel">
+        <h2>تحدي صغير للمذاكرة</h2>
+        <p class="small">اختر مهمة واحدة قابلة للبدء خلال 10 دقائق.</p>
+        <div class="field"><input id="studyTask" placeholder="مثال: حل 5 مسائل فيزياء"></div>
+        <button class="secondary" id="saveStudy">حفظ مهمة اليوم</button><p id="studySaved" class="small"></p>
+      </div>
+    </section>
+
+    <section id="urge" class="tab hidden">
+      <div class="panel">
+        <span class="pill">بروتوكول التعامل مع الرغبة</span>
+        <h2 style="margin-top:10px">الرغبة ليست أمرًا.</h2>
+        <p class="muted">ابدأ الآن. لا تحتاج إلى أن تختفي الرغبة كي تختار عدم التصرف عليها.</p>
+        <ol class="steps">
+          <li>سمِّ ما يحدث: «هذه رغبة، وليست أمرًا».</li>
+          <li>انهض واترك المكان الذي بدأت فيه الرغبة.</li>
+          <li>ضع الهاتف بعيدًا أو سلّمه لشخص موثوق.</li>
+          <li>تنفّس بهدوء ولاحظ الإحساس دون مقاومته أو تغذيته.</li>
+          <li>امشِ أو تحرك قليلًا، ثم ارجع لنشاط محدد.</li>
+        </ol>
+        <div class="timer" id="timer">15:00</div>
+        <div class="center"><button class="primary" id="timerStart">ابدأ 15 دقيقة</button> <button class="secondary" id="timerReset">إعادة</button></div>
+        <p class="small center" id="timerMsg">المؤقت مساعد للتأجيل، وليس اختبارًا لقوة الإرادة.</p>
+      </div>
+      <div class="panel">
+        <h2>بعد انتهاء المؤقت</h2>
+        <p>اسأل نفسك: هل تغيرت شدة الرغبة؟ ما الخطوة الآمنة التالية؟</p>
+        <div class="field"><label for="urgeLevel">شدة الرغبة الآن (0 إلى 10)</label><input type="range" id="urgeLevel" min="0" max="10" value="5" oninput="document.getElementById('urgeValue').textContent=this.value"></div>
+        <div class="row"><span class="small">الشدة الحالية</span><b id="urgeValue">5</b></div>
+        <button class="secondary" id="saveUrge">سجل تجاوز الرغبة</button>
+      </div>
+    </section>
+
+    <section id="journal" class="tab hidden">
+      <div class="panel">
+        <h2>تسجيل اليوم</h2>
+        <p class="small">سجل بصدق ومن دون جلد للذات. البيانات محفوظة محليًا على جهازك.</p>
+        <div class="field"><label>هل شاهدت محتوى إباحيًا اليوم؟</label><select id="porn"><option value="no">لا</option><option value="yes">نعم</option></select></div>
+        <div class="field"><label>هل حدث سلوك تريد تغييره اليوم؟</label><select id="behavior"><option value="no">لا</option><option value="yes">نعم</option></select></div>
+        <div class="field"><label>أهم محفز اليوم</label><select id="trigger"><option>لا يوجد / غير واضح</option><option>توتر أو ضغط</option><option>ملل أو فراغ</option><option>تصفح الهاتف أو السوشيال</option><option>الوحدة أو العزلة</option><option>قبل النوم</option><option>تجنب المذاكرة</option><option>محفز آخر</option></select></div>
+        <div class="field"><label>مستوى التوتر (0 إلى 10)</label><input type="range" min="0" max="10" value="3" id="stress" oninput="document.getElementById('stressValue').textContent=this.value"><div class="small">القيمة: <b id="stressValue">3</b></div></div>
+        <div class="field"><label>ماذا سأغير غدًا؟</label><textarea id="tomorrow" placeholder="مثال: أترك الهاتف خارج غرفة النوم..."></textarea></div>
+        <button class="primary" id="saveLog">حفظ سجل اليوم</button>
+      </div>
+      <div class="panel"><div class="row"><h2>السجلات السابقة</h2><button class="secondary" id="export">تصدير البيانات</button></div><div id="logsList" class="small">لا توجد سجلات بعد.</div></div>
+    </section>
+
+    <section id="plan" class="tab hidden">
+      <div class="panel">
+        <h2>مراحل البرنامج</h2>
+        <div class="logitem"><b>الأيام 1–7 • تقليل المحفزات</b><div class="small">حظر المصادر، تغيير روتين الهاتف، وتحديد المواقف عالية الخطورة.</div></div>
+        <div class="logitem"><b>الأيام 8–21 • استجابة جديدة</b><div class="small">التدرب على تأجيل الاستجابة وملاحظة الرغبة دون تنفيذها.</div></div>
+        <div class="logitem"><b>الأيام 22–40 • بدائل واقعية</b><div class="small">التعامل مع التوتر والملل والبدء بمهمات صغيرة بدل الهروب.</div></div>
+        <div class="logitem"><b>الأيام 41–60 • تثبيت المهارات</b><div class="small">مراجعة المحفزات وتقوية الروتين والاستعداد للمواقف الصعبة.</div></div>
+      </div>
+      <div class="panel">
+        <h2>خطة منع التعثر</h2>
+        <ol class="steps">
+          <li>أوقف السلوك عند أول فرصة، ولا تحوله إلى تكرار متتابع.</li>
+          <li>اكتب ما سبق التعثر: المكان، الوقت، الحالة النفسية، والهاتف.</li>
+          <li>حدد الحلقة التي تحتاج تعديلًا، وأضف حاجزًا عمليًا.</li>
+          <li>ارجع إلى مهام اليوم التالية دون عقاب أو إعادة عداد قسرية.</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h2>إعدادات وخصوصية</h2>
+        <p class="small">لا يوجد حساب أو إرسال بيانات. التخزين محلي في متصفحك. مسح بيانات المتصفح قد يمسح سجلاتك.</p>
+        <button class="danger" id="clearData">مسح كل بيانات البرنامج</button>
+      </div>
+      <div class="note">إذا استمر فقدان السيطرة وأثر على الدراسة أو النوم أو حياتك، فمقابلة معالج نفسي مؤهل لديه خبرة في CBT أو ACT خطوة مناسبة.</div>
+    </section>
+  </main>
+  <footer>RECLAIM • أداة مساعدة للتتبع والتدريب السلوكي، وليست بديلًا عن الرعاية المتخصصة.</footer>
+</div>
+<script>
+const KEY='reclaim-v1';
+const defaultState={start:null,checks:{},logs:[],study:{}};
+let state;
+try{state={...defaultState,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){state={...defaultState}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dayNum(){if(!state.start)return 1;const a=new Date(state.start+'T00:00:00'),b=new Date(today()+'T00:00:00');return Math.max(1,Math.floor((b-a)/86400000)+1)}
+function phase(n){if(n<=7)return 'تقليل المحفزات';if(n<=21)return 'استجابة جديدة';if(n<=40)return 'بدائل واقعية';return 'تثبيت المهارات'}
+const tasks=['إبعاد الهاتف عن السرير','تجنب الحسابات والمحتوى المحفّز','تنفيذ جلسة حركة أو مشي','إنجاز مهمة مذاكرة صغيرة','استخدام بروتوكول الرغبة عند الحاجة','تسجيل مراجعة قصيرة قبل النوم'];
+function render(){
+ const n=dayNum(),pct=state.start?Math.min(100,Math.round(Math.min(n,60)/60*100)):0;
+ document.getElementById('day').textContent=state.start?Math.min(n,60):1;
+ document.getElementById('daylabel').textContent=state.start?(n>60?'انتهت مدة المتابعة الأساسية':'اليوم '+n):'ابدأ عندما تكون مستعدًا';
+ document.getElementById('percent').textContent=pct+'%';document.getElementById('bar').style.width=pct+'%';
+ document.getElementById('phase').textContent=phase(n);document.getElementById('startdate').textContent=state.start?'البداية: '+state.start:'لم يبدأ العد بعد';
+ document.getElementById('left').textContent=state.start?(n>=60?'اكتملت 60 يومًا':'متبقي '+(60-n+1)+' يومًا'):'متبقي 60 يومًا';
+ const c=state.checks[today()]||[];document.getElementById('tasksStat').textContent=c.length+' / 6';document.getElementById('logsStat').textContent=state.logs.length;
+ document.getElementById('dailyDate').textContent=today();
+ document.getElementById('taskList').innerHTML=tasks.map((t,i)=>`<div class="task ${c.includes(i)?'done':''}"><input type="checkbox" id="t${i}" ${c.includes(i)?'checked':''} onchange="toggleTask(${i},this.checked)"><label for="t${i}">${t}</label></div>`).join('');
+ const p=c.length/tasks.length*100;document.getElementById('taskBar').style.width=p+'%';document.getElementById('taskText').textContent=c.length+' من 6 مهام مكتملة';
+ document.getElementById('studySaved').textContent=state.study[today()]?'مهمة اليوم: '+state.study[today()]:'';
+ const logs=state.logs.slice().reverse();document.getElementById('logsList').innerHTML=logs.length?logs.map(l=>`<div class="logitem"><b>${l.date}</b><div>إباحية: ${l.porn==='yes'?'نعم':'لا'} • السلوك: ${l.behavior==='yes'?'نعم':'لا'} • المحفز: ${escapeHtml(l.trigger)}</div><div class="muted">التوتر: ${l.stress}/10</div>${l.tomorrow?'<div>غدًا: '+escapeHtml(l.tomorrow)+'</div>':''}</div>`).join(''):'لا توجد سجلات بعد.';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.toggleTask=(i,on)=>{let c=state.checks[today()]||[];c=on?[...new Set([...c,i])]:c.filter(x=>x!==i);state.checks[today()]=c;save()};
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})}));
+document.getElementById('startBtn').onclick=()=>{if(!state.start)state.start=today();save()};
+document.getElementById('editStart').onclick=()=>{const v=prompt('اكتب تاريخ البداية بصيغة YYYY-MM-DD',state.start||today());if(v&&/^\d{4}-\d{2}-\d{2}$/.test(v)){state.start=v;save()}};
+document.getElementById('saveStudy').onclick=()=>{const v=document.getElementById('studyTask').value.trim();if(v){state.study[today()]=v;document.getElementById('studyTask').value='';save()}};
+document.getElementById('saveLog').onclick=()=>{const log={date:today(),porn:document.getElementById('porn').value,behavior:document.getElementById('behavior').value,trigger:document.getElementById('trigger').value,stress:document.getElementById('stress').value,tomorrow:document.getElementById('tomorrow').value.trim()};state.logs=state.logs.filter(x=>x.date!==today());state.logs.push(log);save();alert('تم حفظ سجل اليوم على هذا الجهاز.')};
+document.getElementById('saveUrge').onclick=()=>{const l={date:today(),porn:'no',behavior:'no',trigger:'تجاوز رغبة',stress:document.getElementById('urgeLevel').value,tomorrow:'استمر في الخطة'};state.logs.push(l);save();alert('تم تسجيل تجاوز الرغبة.')};
+document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reclaim-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('clearData').onclick=()=>{if(confirm('هل أنت متأكد؟ سيتم حذف تاريخ البداية والمهام والسجلات نهائيًا من هذا المتصفح.')){localStorage.removeItem(KEY);state={...defaultState};render()}};
+let seconds=900,interval=null;
+function showTimer(){document.getElementById('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
+document.getElementById('timerStart').onclick=()=>{if(interval)return;document.getElementById('timerStart').textContent='المؤقت يعمل';interval=setInterval(()=>{seconds--;showTimer();if(seconds<=0){clearInterval(interval);interval=null;document.getElementById('timerStart').textContent='انتهى الوقت';document.getElementById('timerMsg').textContent='لاحظ ما تغير في الرغبة واختر نشاطك التالي.'}},1000)};
+document.getElementById('timerReset').onclick=()=>{clearInterval(interval);interval=null;seconds=900;showTimer();document.getElementById('timerStart').textContent='ابدأ 15 دقيقة';document.getElementById('timerMsg').textContent='المؤقت مساعد للتأجيل، وليس اختبارًا لقوة الإرادة.'};
+render();
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
